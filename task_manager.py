@@ -23,6 +23,6 @@ class TaskManager:
         if selected is None:
             raise ValueError("Unknown task ID.")
         for task in self.tasks:
-            if task.title == selected.title:
+            if task.id == selected.id:
                 task.done = True
                 return

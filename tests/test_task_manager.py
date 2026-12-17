@@ -32,3 +32,10 @@ class TaskManagerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.manager.complete_task(99)
         self.assertFalse(task.done)
+
+    def test_same_title_different_ids(self):
+        first = self.manager.add_task("Read notes")
+        second = self.manager.add_task("Read notes")
+        self.manager.complete_task(second.id)
+        self.assertFalse(first.done)
+        self.assertTrue(second.done)
